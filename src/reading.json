@@ -1,0 +1,26 @@
+[
+  {
+    "doi": "10.1109/SFCS.1987.4",
+    "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, 1987, pp. 427-438.",
+    "catalogId": "CL18417",
+    "checkedUtc": "2026-12-21",
+    "label": "Feldman VSS construction",
+    "note": "The original non-interactive verifiable secret-sharing paper."
+  },
+  {
+    "doi": "10.1007/3-540-46766-1_9",
+    "citation": "Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140.",
+    "catalogId": "CL10115",
+    "checkedUtc": "2026-12-21",
+    "label": "Pedersen VSS construction",
+    "note": "The CRYPTO ’91 paper in its 1992 proceedings edition."
+  },
+  {
+    "label": "Shamir sharing construction",
+    "citation": "Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613.",
+    "doi": "10.1145/359168.359176",
+    "catalogId": "CL3920",
+    "checkedUtc": "2026-12-21",
+    "note": "The original threshold-sharing paper used as the starting comparison."
+  }
+]
