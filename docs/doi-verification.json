@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:49:39.140211+00:00",
+  "checkedUtc": "2026-12-22T01:18:55.718154+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -72,6 +72,66 @@
       "repositorySource": "https://dspace.mit.edu/entities/publication/91c51bfc-5678-409c-80c5-44ce8fcdbadf",
       "editionNote": "The DOI identifies the November 1979 CACM article, pages 612–613. The MIT repository provides a separate May 1979 technical memo, MIT-LCS-TM-134, used only to corroborate title and author; no publisher-PDF equivalence inferred.",
       "publisherLandingStatus": "Unavailable through the browsing tool; publisher-deposited Crossref metadata verified."
+    },
+    {
+      "doi": "10.1007/3-540-44750-4_27",
+      "crossrefDoi": "10.1007/3-540-44750-4_27",
+      "title": "Proactive Secret Sharing Or: How to Cope With Perpetual Leakage",
+      "authors": [
+        "Amir Herzberg",
+        "Stanisław Jarecki",
+        "Hugo Krawczyk",
+        "Moti Yung"
+      ],
+      "editors": [],
+      "year": 1995,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, LNCS 963, pp. 339–352, 1995.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-44750-4_27",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-44750-4_27",
+      "catalogId": "CL14518",
+      "checkedUtc": "2026-12-22T01:18:55.718120+00:00",
+      "catalogRowAtCheck": 38585,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:18:55.718152+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1109/SFCS.1987.4",
+        "catalogId": "CL18417",
+        "catalogRowAtCheck": 43401,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Original Feldman construction implemented by this lab."
+      },
+      {
+        "doi": "10.1007/3-540-46766-1_9",
+        "catalogId": "CL10115",
+        "catalogRowAtCheck": 10380,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Original Pedersen construction implemented by this lab."
+      },
+      {
+        "doi": "10.1145/359168.359176",
+        "catalogId": "CL3920",
+        "catalogRowAtCheck": 4178,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Original secret-sharing foundation on which both verification schemes build."
+      },
+      {
+        "doi": "10.1007/3-540-44750-4_27",
+        "catalogId": "CL14518",
+        "catalogRowAtCheck": 38585,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Foundational proactive-maintenance application for the lab’s linked learning path."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four additional reading selection from current Master Catalog works, preferring defining constructions and normative implementation standards. Bibliography-only changes; no new scientific review or rollout acceptance credit."
 }
