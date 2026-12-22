@@ -1,0 +1,304 @@
+{
+  "recordedAt": "2026-12-22T08:53:47.292Z",
+  "testFile": "src/challenge/share-check.test.ts",
+  "sourceSha256": "8555af8e9112e31200df2a93a3c50717ccbc734022a87454d68d7b21d7f80ac5",
+  "baselineArtifactSha256": "cc3a747b7c15ff46007810f7e1813df2c5fd07f90429fec262649c44912228ae",
+  "restoredArtifactSha256": "cc3a747b7c15ff46007810f7e1813df2c5fd07f90429fec262649c44912228ae",
+  "mutations": [
+    {
+      "name": "rejecting an honest share is allowed",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "86e23aa2761e5e14cad65b9e524b2254851b67b015095bccfa22070f4b41d022",
+      "failedTest": "needs every honest share accepted and every tampered share rejected, each on its own"
+    },
+    {
+      "name": "accepting a tampered share is allowed",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "6f7f2ca844c1101148198effc56d6d47c186165e7dda59f8a9a7e1e13c41de33",
+      "failedTest": "needs every honest share accepted and every tampered share rejected, each on its own"
+    },
+    {
+      "name": "one of the two conditions is enough",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "82b69924b018992a5549a2eaed2338a10ac4b5feb0147ffaa52a78bfb7bdc446",
+      "failedTest": "needs every honest share accepted and every tampered share rejected, each on its own"
+    },
+    {
+      "name": "the honest condition is dropped from the win",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "649ac708e5f259fdc6bd545f3ceec30c7426d8ea415e91c13b556a791d98bcf3",
+      "failedTest": "needs every honest share accepted and every tampered share rejected, each on its own"
+    },
+    {
+      "name": "the tampered condition is dropped from the win",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "de04e76f15009f78224c4b839dd77b3b034e2c1dff1c0a4963227945b96910d3",
+      "failedTest": "needs every honest share accepted and every tampered share rejected, each on its own"
+    },
+    {
+      "name": "the count of right verdicts counts the wrong ones",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "7babb6c95e63708b316788e7a511ace29d3dfd070cad286bfac5b10cd3689dc0",
+      "failedTest": "needs every honest share accepted and every tampered share rejected, each on its own"
+    },
+    {
+      "name": "a verdict counts for another share",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "b7e808f27cd2e99212c71d6d7849974d6292681c1d830cf1c5defce705a1f3de",
+      "failedTest": "needs every honest share accepted and every tampered share rejected, each on its own"
+    },
+    {
+      "name": "four right verdicts are enough",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "f8be122532ab7862067e4145e127c1535819b3e619a0544b57b4b805ecd3d27f",
+      "failedTest": "is lost by careless checks and by constant answers"
+    },
+    {
+      "name": "every share fits",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "21f8dfe7d2eb7aadead078479f3ae001e740deb28ca46a3d02463a39116c9384",
+      "failedTest": "agrees with GMP and with the hand calculation on every share and every verdict"
+    },
+    {
+      "name": "the check uses the next participant’s right side",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "f42a9579b3f19435573693639a0b8ec9ce872785fca8b1de3d7f1c0973e6cb2f",
+      "failedTest": "agrees with GMP and with the hand calculation on every share and every verdict"
+    },
+    {
+      "name": "nothing is added to a share",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "58b6a98315e5b855bd3094250778ff9f65effd5b2452e4451e3a8cd9bd871faf",
+      "failedTest": "agrees with GMP and with the hand calculation on every share and every verdict"
+    },
+    {
+      "name": "the wrong amount is added",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "2d0d6bc1bbacdb2d7bdb8c09b9bb60fbf3b96bebbb964a24c04038caf5f5c7a2",
+      "failedTest": "agrees with GMP and with the hand calculation on every share and every verdict"
+    },
+    {
+      "name": "the first term is taken away, not the last",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "8d0e8dc78d3bc147052929551a6da161443064b09fe4d75d8f045c5277801772",
+      "failedTest": "agrees with GMP and with the hand calculation on every share and every verdict"
+    },
+    {
+      "name": "the last term uses the wrong power",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "64d644a583c5a2339dbf91dcbe7400f80e96bde6960ed037d91ab4f6e3e779dc",
+      "failedTest": "agrees with GMP and with the hand calculation on every share and every verdict"
+    },
+    {
+      "name": "a swapped share is the participant’s own share",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "6a6505c5b35b07d7c6be95f5c3633510220c121de202bd7616e98aac4835bb60",
+      "failedTest": "agrees with GMP and with the hand calculation on every share and every verdict"
+    },
+    {
+      "name": "two tampered shares are enough",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "f73c62c54205c262eb472eebcfd2b5149964750448a958ede7a8639ce784b1de",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "all six shares may be tampered with",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "e0f1697d10871258fb00c785e6cca6e841e24f11e78b307092092a60e6a913e5",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "participant 6 is never tampered with",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "d0d9daba56e80b8a05595eec846be4643ce7be29da2952ce7ddb9ea99c41090c",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "small sets of tampered shares are more likely",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "d9a9d189ddad457922fceb02aeaae50188607acbc4639c63e1bada25d3e0ca9f",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "no share gets 1 added",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "0e18e2c6594d7ebab0c7c0e319ffaee644941283d3739e5ccb13233cfcaacf8a",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "no share is built for the missing last commitment",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "02a5d1cdbba6a33619e50dd1a49a0aaa226aa970adc80777a1c354a66306e3e6",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "only one of the two swapped shares is swapped",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "5583b2066daece71e198c0329f60ff680f34193a0130a4985758645e56aa0fae",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "the kinds of tampering are not shuffled",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "11f2e9ebf88b3d6cf50a08b02523a238b654391485d12d13e7e673278585e3a7",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "a share may stand at its own place",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "807e73f3eee07e454a2cf4967cc66a5d350b138c758e7e65db33ddea50a7b27d",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "a share may stand at its own place, counted from 0",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "c683b099600deb1c1d3088390d1914316cf5536c3700305eeb00e5508ffe735e",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "the shares come in a fixed order",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "871a121aafb5ac1a34ba9ae8c0134cb5b73ff0d8613fe2cb9c0fb80bc54d3b56",
+      "failedTest": "picks every possible set of tampered shares, and a new order each time"
+    },
+    {
+      "name": "every game uses the first dealing again",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "b7be2d487e1693a2c9b2dcdcd9b2fc015ab8e16a4da362ac6b1f05ff26938208",
+      "failedTest": "starts every game with a new dealing and a new plan, and keeps them during the game"
+    },
+    {
+      "name": "every game uses the first plan again",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "19fed6f9f994e5b97f25b9fa31785e6cc1e6cbeb71a89114d8e3b0e27cce3c5c",
+      "failedTest": "starts every game with a new dealing and a new plan, and keeps them during the game"
+    },
+    {
+      "name": "every game has the same secret",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "7ca28c93c8065837112ee3ca18c2bc7baf49121ad6a0093ea3ef7ca116f4aa1d",
+      "failedTest": "deals a new secret and five new random numbers for every game"
+    },
+    {
+      "name": "the coefficients come from a fixed seed",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "57a20d1fb25ff27c6573ba02f06e83a4face733a9c2e6ee32fd4de38a3431020",
+      "failedTest": "deals a new secret and five new random numbers for every game"
+    },
+    {
+      "name": "a smaller threshold lets the shares speak for themselves",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "90cbd1ffc68d851efc4c2a36269f722987581f206b63f8f8c522188371bd69e6",
+      "failedTest": "deals a new secret and five new random numbers for every game"
+    },
+    {
+      "name": "info() gives another prime",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "dbed956e7a414b1b3652e2bc4b93263e5ceedff728145a994244687c489164c0",
+      "failedTest": "pins the numbers of the game and the values that info() discloses"
+    },
+    {
+      "name": "info() gives another generator",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "e861e5183b2df001973ea3b80225087ef8ffbb057f004af5de3c4cb96b2e96d2",
+      "failedTest": "pins the numbers of the game and the values that info() discloses"
+    },
+    {
+      "name": "info() leaves out the last commitment",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "de09e86d206549a5238965439c2cb6a8ac8c5def6470087e18932aebfe8c7ea8",
+      "failedTest": "pins the numbers of the game and the values that info() discloses"
+    },
+    {
+      "name": "info() gives away how a share was tampered with",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "24b2eb7b3d0af3c3231f859decb80954b0748aceb51ccccf16c165a8d9e18a94",
+      "failedTest": "pins the numbers of the game and the values that info() discloses"
+    },
+    {
+      "name": "info() names the owner instead of the participant",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "09d1f49dde07d0927af1d6e41cfdd1eb08ae64eff71d3c3d0e5518d567964d84",
+      "failedTest": "pins the numbers of the game and the values that info() discloses"
+    },
+    {
+      "name": "any value counts as a list",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "afa5ae5ebdc98fee5d28fdf4d9a5c2fd0b741faacc5cf92be5fb27a803c388be",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a list of any length counts",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "0cca04a29d8e223a4c3f0f750f94722607a221d618e0669bb057e534d04bd6d9",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a longer list counts",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "9a7532120bb9474080d945c2e3320703d63fc4b07c9ebc2398d98bfcc782a393",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "an item need not be True or False",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "b9b9684edfa35da0eaf952140d44ebe54120945015df61d7cb0736abd576b015",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "8f541533e0cf8d37f388abea7cec17d9376cfc6974231781f16965eda59c77ae",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() may be called more often",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "2be72645abdc3806e9a6b104493c4ea4f4bf4e4e276c51c5e778265360b2fc3b",
+      "failedTest": "stops the game on a wrong return type, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the limit for info() is lower than promised",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "d283b69cc8645a3a4d85208ea325c2fe84228536d63d715664cd97848db8326f",
+      "failedTest": "pins the numbers of the game and the values that info() discloses"
+    },
+    {
+      "name": "a won game is explained as a loss",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "448faef01cf00356c6a76c4a2598bccad1fa097e7690b3db715623ed0b4a4db8",
+      "failedTest": "names the first wrong verdict and what the dealer did, in plain words"
+    },
+    {
+      "name": "an accepted tampered share is not explained first",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "53af068acf7d4e313abd621ceb4058e987b19770fcf3843a1f6daa2f8c875439",
+      "failedTest": "names the first wrong verdict and what the dealer did, in plain words"
+    },
+    {
+      "name": "the swapped share names the wrong owner",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "9aa21b4e2c66e4fc647637c301e079caeb9dbbbb0a68e5d237a3efd93b8dd654",
+      "failedTest": "names the first wrong verdict and what the dealer did, in plain words"
+    },
+    {
+      "name": "the last commitment is not explained",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "8ad584822c5d181c0f249dca876146b2dfe218d2410c1e0124ef4b45f921adfe",
+      "failedTest": "is lost by careless checks and by constant answers"
+    },
+    {
+      "name": "the record hides the student’s verdict",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "7234fcebe56036879a8ca38d8beb0ee35b01134bf0439ba417154ad1b8686749",
+      "failedTest": "records what the dealer did and both verdicts for every share"
+    },
+    {
+      "name": "the record hides the lab’s verdict",
+      "file": "src/challenge/share-check.ts",
+      "artifactSha256": "881796fedebbbd03ac76d4ce3d8e2a2aa2b28a31a44872dd386bfa8aee711f85",
+      "failedTest": "records what the dealer did and both verdicts for every share"
+    }
+  ],
+  "allKilled": true
+}

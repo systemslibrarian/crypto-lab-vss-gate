@@ -1,4 +1,5 @@
 import './style.css';
+import { mountVssGateChallenge } from './student-challenge';
 import {
   G,
   H,
@@ -165,12 +166,14 @@ const renderHero = (): string => `
       <p class="cl-hero-why-text">Plain Shamir shares can reconstruct a different secret without any warning. In this lab you can compare the result with the secret you entered. Feldman and Pedersen also let each holder check a share against the dealer’s published commitments.</p>
     </aside>
   </header>
+  <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
   <section class="exhibit hero">
     <nav class="hero-nav" aria-label="Jump to lab section">
       <a href="#step-1" class="btn-outline">1. Break Shamir</a>
       <a href="#step-2" class="btn-outline">2. Feldman Fix</a>
       <a href="#step-3" class="btn-outline">3. Pedersen Upgrade</a>
       <a href="#step-4" class="btn-outline">4. Compare</a>
+      <a href="#challenge" class="btn-outline">Challenge</a>
     </nav>
   </section>
 `;
@@ -1541,3 +1544,20 @@ const renderRngHalt = (): void => {
 };
 
 update();
+
+// ── Challenge ────────────────────────────────────────────
+// The panel stands outside #app, so a repaint of the lab never touches a student's program.
+
+const challenge = document.getElementById('challenge');
+if (challenge) {
+  mountVssGateChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
+}

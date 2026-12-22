@@ -11,6 +11,8 @@ An interactive, browser-based lab that teaches:
 - How Pedersen adds information-theoretic hiding with blinded commitments
 - What setup assumptions each protocol requires
 
+In the **Challenge**, students write the Feldman share check themselves in Python. They run it against a dealer who hands out honest and tampered shares, and measure how often every verdict is right.
+
 The lab includes a guided four-step flow (Break Shamir → Feldman Fix → Pedersen Upgrade → Compare), an interactive curve visualization that draws shares as points on the secret polynomial (and shows a tampered share jumping off the curve), pass/fail verification badges, beginner/advanced mode toggle, deterministic reproducibility, and a full test suite. Because a 2048-bit integer is unreadable, the verification mechanism is also mirrored over a tiny illustrative prime field (`p = 2039`) so you can watch the check succeed or fail digit by digit — the same algebra, small enough to read.
 
 ## Exhibits
@@ -21,6 +23,39 @@ The lab includes a guided four-step flow (Break Shamir → Feldman Fix → Peder
 4. **Pedersen Upgrade** — blinded commitments `C_j = g^{f_j}·h^{r_j}`. A **What secret could this be?** panel opens one published commitment to several different secrets, each with its own randomness but the identical commitment — information-theoretic hiding, demonstrated rather than asserted.
 5. **Side-by-side comparison** — Feldman vs Pedersen on hiding, binding, setup assumption, and share size.
 6. **Threat model, crypto parameters, and learning path** — attacker capabilities, group choices, and where VSS leads (DKG, threshold signatures, MPC).
+7. **Challenge** — write the share check in Python and test it against a cheating dealer. See below.
+
+## Challenge: Write the Share Check in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-vss-gate/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level. It is a defence exercise: the attacker is the dealer.
+
+| The program receives | It must return |
+| --- | --- |
+| `p`, `g`, the six commitments, and six shares with their participant numbers | a list of six verdicts, in the order of the shares: `True` to accept, `False` to reject |
+
+Every game is a new Feldman dealing in the same 2048-bit group as step 2, with threshold 6 and 6 participants. The dealer tampers with 3, 4 or 5 of the shares:
+
+- Two participants receive each other's share. Each of these shares fits only the other participant's number.
+- One share leaves out the last term of the polynomial. It passes a check that leaves out the last commitment.
+- Any other tampered share has 1 added to it, as in step 2.
+
+A game is won only when both of these are true:
+
+1. The program accepts every honest share.
+2. The program rejects every tampered share.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The complete check | every game | `g` has order `q`, so the two sides are equal only for the honest share. |
+| The starter, which accepts every share | none | Every game has at least three tampered shares. |
+| The check without the last commitment | none | It always accepts the share that the dealer built for this mistake. |
+| The best guess without the commitments | 1 in 41 | All six shares are needed to reconstruct the secret, so the shares alone show nothing. The 41 possible sets of tampered shares are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about the dealer and the kinds of tampering in this lab. It does not make a program ready for real keys.
+
+The dealer and the verifier are the ones that step 2 uses, in `src/vss.ts`. The rules of the game are in `src/challenge/share-check.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `vss-gate-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -106,13 +141,17 @@ After completing the four-step guided lab, you should understand:
 3. **Pedersen's stronger hiding**: Dual commitments `C_j = g^{a_j} · h^{r_j}` yield information-theoretic hiding, trading Feldman's perfect binding for binding that is only computational — and that is what the trusted setup for `h` buys back.
 4. **Feldman vs Pedersen tradeoffs**: Feldman requires no extra setup but leaks coefficient information. Pedersen hides coefficients but requires independent `h`.
 
-## Test Suite
+## Build & Verify
 
 ```bash
-npm test             # unit tests (vitest), single run
-npm run test:watch   # watch mode
-npm run test:browser # Playwright: 24 claims tests + 2 axe scans
+npm run build                     # type check and production build
+npm test                          # 8 tests for the Python kit, then 47 unit tests (vitest)
+npm run test:watch                # watch mode for the unit tests
+npm run test:browser              # 45 Playwright tests in Chromium
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
+
+The 45 browser tests are 25 claims tests, 15 for the Challenge, 3 for full-field randomness and 2 accessibility runs. The Challenge tests run real Python in the page. The accessibility runs also check the panel after a finished run and after an error.
 
 Unit tests cover:
 - Feldman valid shares pass / tampered share fails
@@ -121,6 +160,11 @@ Unit tests cover:
 - Deterministic polynomial generation is stable
 - Subgroup generator validation (G^Q = 1, H^Q = 1)
 - Readable small-field instance: safe-prime/subgroup checks, Feldman decomposition product equals RHS, tampered share fails, homomorphism recombination lands on `g^{f(i)}`, and Pedersen equivocation yields one commitment from many secrets
+- The Challenge (11 tests): the dealer's choices, new numbers in every game, each win condition, careless checks that must lose, the rules for the answer, and every explanation
+
+`python/fixtures/share-check.json` holds a complete dealing that the page and the kit must both judge in the same way. It was calculated with GMP, not with this lab's code, and it also contains a small example that can be checked by hand.
+
+`npm run test:challenge-mutations` applies 49 deliberate mistakes to the rules of the Challenge, one at a time. Each one changes the production build and makes a named test fail. The measured hashes are in `mutation-evidence-challenge.json`.
 
 `e2e/claims.spec.ts` covers what the *page* claims, driving the real UI in headless Chromium. It asserts no fixed cryptographic values — every expectation is one page-computed value checked against another, or a small-field number recomputed from the page's own printed operands. In particular: each verification badge must equal the comparison of the LHS and RHS printed beside it; each `C_j^(i^j)` and running product in the "Watch the check work" chain must be the modular arithmetic it says it is; the homomorphism panel's recombination must land on the `g^{f(i)}` it prints; and every equivocation row's `(s, r)` must genuinely open the one published commitment. It also drives the failure paths (tampered share at every victim, non-integer secret, no secure RNG) and asserts that no verification table outlives the controls that produced it. Both suites, plus the axe-core WCAG A/AA scan in both themes, run in CI before every deploy.
 

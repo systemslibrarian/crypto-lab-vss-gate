@@ -1265,6 +1265,59 @@ html[data-theme='light'] .equiv-tag {
   }
 }
 
+/* ── Student Challenge (the shared panel brings its own stylesheet) ── */
+.shell > .challenge-callout {
+  margin: 0;
+  border-color: var(--border-strong);
+  border-radius: 0.75rem;
+  background: var(--surface-1);
+}
+.challenge-callout a { color: var(--brand-soft); font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--brand);
+  --student-accent-hover: var(--brand-soft);
+  --student-accent-ink: var(--paper);
+  --student-bg: var(--paper);
+  --student-bg-raised: var(--surface-1);
+  --student-surface: var(--card);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--surface-2);
+  --student-border: var(--line);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--ink);
+  --student-text-dim: var(--ink);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: var(--surface-1);
+  --student-ok: var(--ok);
+  --student-ok-bg: color-mix(in srgb, var(--ok) 12%, var(--surface-1));
+  --student-ok-ink: var(--ink);
+  --student-warning: var(--warn);
+  --student-warning-bg: color-mix(in srgb, var(--warn) 12%, var(--surface-1));
+  --student-alarm: var(--danger);
+  --student-alarm-bg: color-mix(in srgb, var(--danger) 12%, var(--surface-1));
+  --student-alarm-ink: var(--ink);
+  --student-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --student-display: 'Chakra Petch', sans-serif;
+  width: min(1120px, 94vw);
+  margin: 0 auto 1.5rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  scroll-margin-top: 5rem;
+}
+/* The lab draws every button with a gradient. In the panel only the colours above count. */
+#challenge .action-btn { background-image: none; }
+/* One game shows thirteen numbers of about 617 digits. Let them scroll in a box. */
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* JetBrains Mono joins signs such as == and ->. A beginner cannot type a joined sign.
+   The editor is named by its id, because the panel's own rule for it sets the whole font again. */
+#challenge, #challenge *, #challenge #student-code { font-variant-ligatures: none; }
+@media (max-width: 700px) {
+  #challenge { width: 98vw; padding: 1rem; }
+}
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);
