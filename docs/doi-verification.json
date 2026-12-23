@@ -93,6 +93,63 @@
       "checkedUtc": "2026-12-22T01:18:55.718120+00:00",
       "catalogRowAtCheck": 38585,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/3-540-47721-7_20",
+      "title": "How to Share a Secret with Cheaters",
+      "authors": [
+        "Martin Tompa",
+        "Heather Woll"
+      ],
+      "year": 1987,
+      "venue": "Advances in Cryptology — CRYPTO ’86",
+      "publisher": "Springer Nature",
+      "pages": "261-265",
+      "catalogId": "CL14688",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_20",
+      "editionNote": "OpenAlex gives the title, both authors and pages 261-265; its publication year, 2007, is the date the chapter went online. The CRYPTO ’86 proceedings appeared as LNCS 263 in 1987. The Master Catalog row has the same DOI and title and no year. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
+      "citation": "Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1109/SFCS.1985.64",
+      "title": "Verifiable secret sharing and achieving simultaneity in the presence of faults",
+      "authors": [
+        "Benny Chor",
+        "Shafi Goldwasser",
+        "Silvio Micali",
+        "Baruch Awerbuch"
+      ],
+      "year": 1985,
+      "venue": "26th Annual Symposium on Foundations of Computer Science",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "pages": "383-395",
+      "catalogId": "CL18386",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SFCS.1985.64",
+      "editionNote": "OpenAlex and the Master Catalog agree on the DOI, the title and the year 1985. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
+      "citation": "Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "doi": "10.1007/s00145-006-0347-3",
+      "title": "Secure Distributed Key Generation for Discrete-Log Based Cryptosystems",
+      "authors": [
+        "Rosario Gennaro",
+        "Stanisław Jarecki",
+        "Hugo Krawczyk",
+        "Tal Rabin"
+      ],
+      "year": 2007,
+      "venue": "Journal of Cryptology",
+      "volume": "20",
+      "issue": "1",
+      "pages": "51-83",
+      "publisher": "Springer Science+Business Media",
+      "catalogId": "CL16453",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-006-0347-3",
+      "editionNote": "OpenAlex gives 2006-05-24, the online-first date; volume 20, issue 1 is the 2007 issue, the year in the Master Catalog. The journal version of the EUROCRYPT ’99 paper. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
+      "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83.",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "catalogSelection": {
@@ -130,6 +187,24 @@
         "catalogReviewStatusAtCheck": "Not reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "Foundational proactive-maintenance application for the lab’s linked learning path."
+      },
+      {
+        "doi": "10.1007/3-540-47721-7_20",
+        "catalogId": "CL14688",
+        "identityStatus": "DOI and title matched against the Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "The attack on plain Shamir sharing by participants who hand in false shares, the missing check that Break Shamir shows."
+      },
+      {
+        "doi": "10.1109/SFCS.1985.64",
+        "catalogId": "CL18386",
+        "identityStatus": "DOI and title matched against the Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "The paper that introduced verifiable secret sharing, the notion that Feldman and Pedersen make non-interactive."
+      },
+      {
+        "doi": "10.1007/s00145-006-0347-3",
+        "catalogId": "CL16453",
+        "identityStatus": "DOI and title matched against the Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "The bias attack on key generation from parallel Feldman sharings, the DKG step the lab points to next."
       }
     ]
   },

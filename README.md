@@ -95,13 +95,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-shamir-gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) — plain Shamir secret sharing, the scheme VSS adds verifiability to.
-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — FROST threshold signatures, which use VSS commitments during key generation.
-- [crypto-lab-gg20-wallet](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/) — threshold-ECDSA distributed key generation built on verifiable sharing.
-- [crypto-lab-threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) — `t-of-n` threshold decryption that depends on a verifiable DKG.
-- [crypto-lab-silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) — Shamir-based secure aggregation, another application of secret sharing.
-
 ## What This Project Is NOT
 
 - **Not production-ready.** This code has not been audited and is not suitable for real key management.
@@ -205,11 +198,29 @@ Required one-time setting: `Settings → Pages → Source → GitHub Actions`.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Shamir sharing construction.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original threshold-sharing paper used as the starting comparison.
+- **Cheating attack on plain Shamir sharing.** Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265. [doi:10.1007/3-540-47721-7_20](https://doi.org/10.1007/3-540-47721-7_20). Shows that Shamir’s scheme on its own lets a participant who hands in a false share at reconstruction make the others recover a wrong secret, while the cheater can still compute the true one. Break Shamir shows the same missing consistency check from the dealer’s side.
+- **Origin of verifiable secret sharing.** Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395. [doi:10.1109/SFCS.1985.64](https://doi.org/10.1109/SFCS.1985.64). The paper that introduced verifiable secret sharing: participants can check that a possibly dishonest dealer gave them consistent shares. Feldman’s and Pedersen’s schemes in this lab are later, non-interactive ways to do this.
 - **Feldman VSS construction.** Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, 1987, pp. 427-438. [doi:10.1109/SFCS.1987.4](https://doi.org/10.1109/SFCS.1987.4). The original non-interactive verifiable secret-sharing paper.
 - **Pedersen VSS construction.** Torben Pryds Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology — CRYPTO ’91, 1992, pp. 129-140. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The CRYPTO ’91 paper in its 1992 proceedings edition.
-- **Shamir sharing construction.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). The original threshold-sharing paper used as the starting comparison.
+- **Attack on key generation from Feldman sharings.** Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83. [doi:10.1007/s00145-006-0347-3](https://doi.org/10.1007/s00145-006-0347-3). Shows that distributed key generation built from parallel Feldman sharings lets an adversary bias the distribution of the generated key, and repairs it by sharing with Pedersen commitments first. It is the next step after this lab (DKG in Where to go next) and one concrete cost of what Feldman’s public commitments reveal.
 - **From verification to proactive maintenance.** Amir Herzberg, Stanisław Jarecki, Hugo Krawczyk, Moti Yung. Proactive Secret Sharing Or: How to Cope With Perpetual Leakage. Advances in Cryptology — CRYPTO ’95, LNCS 963, pp. 339–352, 1995. [doi:10.1007/3-540-44750-4_27](https://doi.org/10.1007/3-540-44750-4_27). A foundational follow-on use of verifiable shares: periodic renewal preserves the secret while replacing its sharing. Read it as the next step toward the linked Reshare Circle lab; this page implements Feldman and Pedersen verification, not the complete proactive maintenance protocol.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
+- [Reshare Circle](https://systemslibrarian.github.io/crypto-lab-reshare-circle/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+- [GG20 Wallet](https://systemslibrarian.github.io/crypto-lab-gg20-wallet/)
+- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
+- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
+
+<!-- END GENERATED RELATED DEMOS -->

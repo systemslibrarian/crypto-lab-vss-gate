@@ -1,5 +1,29 @@
 [
   {
+    "label": "Shamir sharing construction",
+    "citation": "Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613.",
+    "doi": "10.1145/359168.359176",
+    "catalogId": "CL3920",
+    "checkedUtc": "2026-12-21",
+    "note": "The original threshold-sharing paper used as the starting comparison."
+  },
+  {
+    "label": "Cheating attack on plain Shamir sharing",
+    "citation": "Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265.",
+    "doi": "10.1007/3-540-47721-7_20",
+    "catalogId": "CL14688",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that Shamir’s scheme on its own lets a participant who hands in a false share at reconstruction make the others recover a wrong secret, while the cheater can still compute the true one. Break Shamir shows the same missing consistency check from the dealer’s side."
+  },
+  {
+    "label": "Origin of verifiable secret sharing",
+    "citation": "Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395.",
+    "doi": "10.1109/SFCS.1985.64",
+    "catalogId": "CL18386",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that introduced verifiable secret sharing: participants can check that a possibly dishonest dealer gave them consistent shares. Feldman’s and Pedersen’s schemes in this lab are later, non-interactive ways to do this."
+  },
+  {
     "doi": "10.1109/SFCS.1987.4",
     "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, 1987, pp. 427-438.",
     "catalogId": "CL18417",
@@ -16,12 +40,12 @@
     "note": "The CRYPTO ’91 paper in its 1992 proceedings edition."
   },
   {
-    "label": "Shamir sharing construction",
-    "citation": "Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612–613.",
-    "doi": "10.1145/359168.359176",
-    "catalogId": "CL3920",
-    "checkedUtc": "2026-12-21",
-    "note": "The original threshold-sharing paper used as the starting comparison."
+    "label": "Attack on key generation from Feldman sharings",
+    "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83.",
+    "doi": "10.1007/s00145-006-0347-3",
+    "catalogId": "CL16453",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that distributed key generation built from parallel Feldman sharings lets an adversary bias the distribution of the generated key, and repairs it by sharing with Pedersen commitments first. It is the next step after this lab (DKG in Where to go next) and one concrete cost of what Feldman’s public commitments reveal."
   },
   {
     "label": "From verification to proactive maintenance",
