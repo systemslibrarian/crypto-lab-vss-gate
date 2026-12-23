@@ -188,12 +188,6 @@ Deploys automatically via GitHub Actions using [`.github/workflows/deploy-pages.
 
 Required one-time setting: `Settings → Pages → Source → GitHub Actions`.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -224,3 +218,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

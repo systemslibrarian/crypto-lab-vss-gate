@@ -167,15 +167,16 @@ const renderHero = (): string => `
     </aside>
   </header>
   <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
-  <section class="exhibit hero">
-    <nav class="hero-nav" aria-label="Jump to lab section">
-      <a href="#step-1" class="btn-outline">1. Break Shamir</a>
-      <a href="#step-2" class="btn-outline">2. Feldman Fix</a>
-      <a href="#step-3" class="btn-outline">3. Pedersen Upgrade</a>
-      <a href="#step-4" class="btn-outline">4. Compare</a>
-      <a href="#challenge" class="btn-outline">Challenge</a>
-    </nav>
-  </section>
+  <nav class="exhibit-strip hero-nav" aria-label="Exhibits">
+    <ol role="list">
+      <li><a class="exhibit-strip-item" href="#step-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Break Shamir</a></li>
+      <li><a class="exhibit-strip-item" href="#step-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Feldman Fix</a></li>
+      <li><a class="exhibit-strip-item" href="#step-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Pedersen Upgrade</a></li>
+      <li><a class="exhibit-strip-item" href="#step-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Compare</a></li>
+      <li><a class="exhibit-strip-item" href="#threat-model"><span class="exhibit-strip-num" aria-hidden="true">05</span> Threat model</a></li>
+      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+    </ol>
+  </nav>
 `;
 
 // ── Decision guide ───────────────────────────────────────
@@ -1087,7 +1088,7 @@ const renderStepFour = (): string => {
 // ── Threat Model ─────────────────────────────────────────
 
 const renderThreatModel = (): string => `
-  <section class="exhibit threat-model">
+  <section class="exhibit threat-model" id="threat-model">
     <h2>Threat Model &amp; Assumptions</h2>
     <div class="grid-2">
       <article class="card">
@@ -1200,6 +1201,29 @@ const renderLearningPath = (): string => `
   </section>
 `;
 
+// ── Exhibit strip ────────────────────────────────────────
+
+/**
+ * The exhibit strip is a jump menu: each link scrolls to its section, whose
+ * scroll-margin-top clears the sticky top bar. While the page scrolls, the link
+ * of the section being read carries aria-current="true", which the strip
+ * underlines in the accent. A repaint rebuilds the strip, so this runs after
+ * every render as well as on scroll.
+ */
+const markExhibitStrip = (): void => {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  const targets = links.map((link) => document.getElementById((link.getAttribute('href') ?? '').slice(1)));
+  if (links.length === 0 || targets.some((target) => !target)) return;
+  let current = 0;
+  targets.forEach((target, i) => {
+    if (target && target.getBoundingClientRect().top <= 120) current = i;
+  });
+  links.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+};
+
 // ── Render ───────────────────────────────────────────────
 
 const render = (): void => {
@@ -1244,6 +1268,7 @@ const render = (): void => {
   app.querySelectorAll('th:not([scope])').forEach((th) => th.setAttribute('scope', 'col'));
 
   bindEvents();
+  markExhibitStrip();
 
   if (focusId) {
     const restored = document.getElementById(focusId) as HTMLInputElement | null;
@@ -1544,6 +1569,8 @@ const renderRngHalt = (): void => {
 };
 
 update();
+window.addEventListener('scroll', markExhibitStrip, { passive: true });
+window.addEventListener('resize', markExhibitStrip);
 
 // ── Challenge ────────────────────────────────────────────
 // The panel stands outside #app, so a repaint of the lab never touches a student's program.
