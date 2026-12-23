@@ -568,6 +568,7 @@ html[data-theme='light'] .decision-risk {
 }
 
 /* The exhibit strip jumps here; the margin clears the sticky top bar. */
+.curve-viz,
 .lab-step,
 .threat-model {
   scroll-margin-top: 5rem;

@@ -169,12 +169,13 @@ const renderHero = (): string => `
   <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
   <nav class="exhibit-strip hero-nav" aria-label="Exhibits">
     <ol role="list">
-      <li><a class="exhibit-strip-item" href="#step-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Break Shamir</a></li>
-      <li><a class="exhibit-strip-item" href="#step-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Feldman Fix</a></li>
-      <li><a class="exhibit-strip-item" href="#step-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Pedersen Upgrade</a></li>
-      <li><a class="exhibit-strip-item" href="#step-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Compare</a></li>
-      <li><a class="exhibit-strip-item" href="#threat-model"><span class="exhibit-strip-num" aria-hidden="true">05</span> Threat model</a></li>
-      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+      <li><a class="exhibit-strip-item" href="#the-picture"><span class="exhibit-strip-num" aria-hidden="true">01</span> The picture</a></li>
+      <li><a class="exhibit-strip-item" href="#step-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Break Shamir</a></li>
+      <li><a class="exhibit-strip-item" href="#step-2"><span class="exhibit-strip-num" aria-hidden="true">03</span> Feldman Fix</a></li>
+      <li><a class="exhibit-strip-item" href="#step-3"><span class="exhibit-strip-num" aria-hidden="true">04</span> Pedersen Upgrade</a></li>
+      <li><a class="exhibit-strip-item" href="#step-4"><span class="exhibit-strip-num" aria-hidden="true">05</span> Compare</a></li>
+      <li><a class="exhibit-strip-item" href="#threat-model"><span class="exhibit-strip-num" aria-hidden="true">06</span> Threat model</a></li>
+      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
     </ol>
   </nav>
 `;
@@ -400,7 +401,7 @@ const renderShareCurve = (): string => {
       : `The dealer pushed <strong>P${cheatP}</strong>'s point <em>off</em> the curve. A participant holding a single plain Shamir share has no published commitment against which to check it. Feldman and Pedersen publish commitments to the curve, which is exactly what lets verification reject this point.`;
 
   return `
-    <section class="exhibit curve-viz" aria-labelledby="curve-viz-title">
+    <section class="exhibit curve-viz" id="the-picture" aria-labelledby="curve-viz-title">
       <h2 id="curve-viz-title">The picture: shares are points on a curve</h2>
       <p class="muted">
         A <span class="mono">t</span>-of-<span class="mono">n</span> sharing puts the secret at zero on a polynomial of degree at most <span class="mono">t−1</span>.

@@ -45,7 +45,7 @@
     "doi": "10.1007/s00145-006-0347-3",
     "catalogId": "CL16453",
     "checkedUtc": "2026-12-23",
-    "note": "Shows that distributed key generation built from parallel Feldman sharings lets an adversary bias the distribution of the generated key, and repairs it by sharing with Pedersen commitments first. It is the next step after this lab (DKG in Where to go next) and one concrete cost of what Feldman’s public commitments reveal."
+    "note": "Shows that distributed key generation built from parallel Feldman sharings (Pedersen’s Joint-Feldman protocol) lets an adversary bias the generated key away from uniform, and gives a replacement protocol that keeps it uniform. DKG is the first step in this lab’s Where to go next."
   },
   {
     "label": "From verification to proactive maintenance",

@@ -107,7 +107,7 @@
       "pages": "261-265",
       "catalogId": "CL14688",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_20",
-      "editionNote": "OpenAlex gives the title, both authors and pages 261-265; its publication year, 2007, is the date the chapter went online. The CRYPTO ’86 proceedings appeared as LNCS 263 in 1987. The Master Catalog row has the same DOI and title and no year. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
+      "editionNote": "OpenAlex gives the title, both authors and pages 261-265; its publication year, 2007, is the date the chapter went online. The CRYPTO ’86 proceedings appeared as LNCS 263 in 1987. The Master Catalog row has the same DOI and title and no year. OpenAlex has no abstract for this work or for its Journal of Cryptology version (10.1007/BF02252871); the note was checked against OpenAlex abstracts of later papers that state its result: 10.1016/j.proeng.2012.01.949 (a participant can submit a false share and only he obtains the correct secret) and 10.1587/transfun.e94.a.1338 (cheaters try to make another participant reconstruct an invalid secret).",
       "citation": "Martin Tompa, Heather Woll. How to Share a Secret with Cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, 1987, pp. 261–265.",
       "checkedUtc": "2026-12-23"
     },
@@ -126,7 +126,7 @@
       "pages": "383-395",
       "catalogId": "CL18386",
       "metadataSource": "https://api.openalex.org/works/doi:10.1109/SFCS.1985.64",
-      "editionNote": "OpenAlex and the Master Catalog agree on the DOI, the title and the year 1985. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
+      "editionNote": "OpenAlex and the Master Catalog agree on the DOI, the title and the year 1985. OpenAlex has no abstract for this work; the note was checked against OpenAlex abstracts of later papers: 'Theory and practice of verifiable secret sharing' (1996, no DOI: VSS 'as first introduced by Chor, Goldwasser, Micali and Awerbuch') and 10.5815/ijmsc.2016.02.01 (verifiability lets participants verify that their shares are consistent). 'Non-interactive' for Feldman and Pedersen comes from their own titles.",
       "citation": "Benny Chor, Shafi Goldwasser, Silvio Micali, Baruch Awerbuch. Verifiable secret sharing and achieving simultaneity in the presence of faults. 26th Annual Symposium on Foundations of Computer Science, 1985, pp. 383–395.",
       "checkedUtc": "2026-12-23"
     },
@@ -147,7 +147,7 @@
       "publisher": "Springer Science+Business Media",
       "catalogId": "CL16453",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-006-0347-3",
-      "editionNote": "OpenAlex gives 2006-05-24, the online-first date; volume 20, issue 1 is the 2007 issue, the year in the Master Catalog. The journal version of the EUROCRYPT ’99 paper. OpenAlex has no abstract for this work, so the note keeps to the title and the well-known result of the paper.",
+      "editionNote": "OpenAlex gives 2006-05-24, the online-first date; volume 20, issue 1 is the 2007 issue, the year in the Master Catalog. The journal version of the EUROCRYPT ’99 paper. OpenAlex has no abstract for this work or for the EUROCRYPT ’99 version (10.1007/3-540-48910-X_21); the note was checked against OpenAlex abstracts of later papers: 'Revisiting the Distributed Key Generation for Discrete-Log Based Cryptosystems' (no DOI: Gennaro et al. showed that Pedersen’s DKG does not guarantee a uniformly random key and proposed a replacement that does) and 10.1002/sec.1651 (Pedersen’s first DKG is the Joint-Feldman protocol). An earlier note also said the fix shares with Pedersen commitments first and called the attack a cost of Feldman’s public commitments; no abstract on OpenAlex supports those two clauses, so they were removed on review (2026-12-23).",
       "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83.",
       "checkedUtc": "2026-12-23"
     }
