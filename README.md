@@ -138,7 +138,7 @@ After completing the four-step guided lab, you should understand:
 
 ```bash
 npm run build                     # type check and production build
-npm test                          # 8 tests for the Python kit, then 47 unit tests (vitest)
+npm test                          # 15 tests for the Python kit, then 47 unit tests (vitest)
 npm run test:watch                # watch mode for the unit tests
 npm run test:browser              # 45 Playwright tests in Chromium
 npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
